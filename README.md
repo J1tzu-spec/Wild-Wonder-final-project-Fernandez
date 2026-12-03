@@ -1,4 +1,4 @@
-# [App Name]
+# [WILD WONDER]
 <!-- WILD WONDER, where you can learn science in a fun and interactvie way -->
 
 ## Problem
