@@ -1,11 +1,57 @@
 <!DOCTYPE html>
+<!--
+  ============================================================================
+  WILD WONDERS — Science Topic Explorer  (index.html)
+  ----------------------------------------------------------------------------
+  Implements the user stories:
+    Feature 1  Catalog, category/level filters, case-insensitive search, empty state
+    Feature 2  Topic pages: summary, 3+ "Did You Know?", labeled image,
+               Kid-Friendly / Teen toggle, Read Aloud with Pause + Stop
+    Feature 3  5-question quiz, instant feedback, 80% topic badge
+    Feature 4  Progress dashboard (saved in this browser)
+    Feature 5  Safe learning space: no ads, no accounts, no personal data
+
+  This file is only the page shell. script.js renders each "view" into <main>
+  using a tiny hash router (#/, #/topic/<id>, #/dashboard, #/safety).
+  ============================================================================
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild Wonders — Explore Science &amp; the World</title>
+  <meta name="description" content="Wild Wonders is a free, safe place for kids and teens to explore science topics, take quizzes and earn badges.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    
+
+  <noscript><p class="noscript">Wild Wonders needs JavaScript to run. Please turn it on and reload.</p></noscript>
+
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="Wild Wonders home">
+      <span class="brand__mark" aria-hidden="true">🌍</span>
+      <span class="brand__name">Wild Wonders</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-route="catalog">🔭 Explore</a>
+      <a href="#/dashboard" data-route="dashboard">🏅 My Progress <span id="nav-count" class="nav__count" aria-label="badges earned">0</span></a>
+      <a href="#/safety" data-route="safety">🛡️ Safety</a>
+    </nav>
+  </header>
+
+  <!-- Every screen is rendered here by script.js -->
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p>🔒 Free forever · No ads · No accounts · Your progress stays on this device.
+       <a href="#/safety">How we keep Wild Wonders safe</a></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
